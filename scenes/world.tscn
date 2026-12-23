@@ -1,0 +1,509 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/moving_block.tscn" id="moving_block"]
+[ext_resource type="PackedScene" path="res://scenes/lava.tscn" id="lava"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="coin"]
+[ext_resource type="PackedScene" path="res://scenes/jump_pad.tscn" id="jump_pad"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="portal"]
+[ext_resource type="PackedScene" path="res://scenes/block_character.tscn" id="block_character"]
+
+[node name="World" type="Node3D"]
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="Baseplate" parent="Ground" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(100, 2, 100)
+color = Color(0.3451, 0.702, 0.4078, 1)
+
+[node name="PathNorth" parent="Ground" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -7)
+size = Vector3(4, 0.1, 10)
+color = Color(0.902, 0.8275, 0.6392, 1)
+studs = false
+
+[node name="Spawn" type="Node3D" parent="."]
+
+[node name="SpawnPoint" parent="Spawn" instance=ExtResource("checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+message = "출발!"
+
+[node name="Obby" type="Node3D" parent="."]
+
+[node name="StartSign" type="Label3D" parent="Obby"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -11)
+billboard = 1
+pixel_size = 0.012
+text = "점프맵 시작"
+font_size = 64
+outline_size = 16
+
+[node name="Step" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -14)
+size = Vector3(4, 1, 4)
+color = Color(1, 0.3647, 0.3647, 1)
+
+[node name="Step2" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, -19.5)
+size = Vector3(4, 1, 4)
+color = Color(1, 0.6235, 0.2627, 1)
+
+[node name="Step3" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -25)
+size = Vector3(4, 1, 4)
+color = Color(1, 0.851, 0.2392, 1)
+
+[node name="Step4" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.5, -30.5)
+size = Vector3(4, 1, 4)
+color = Color(0.4196, 0.7961, 0.4667, 1)
+
+[node name="Rest1" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -38)
+size = Vector3(8, 1, 6)
+color = Color(0.9451, 0.9529, 0.9608, 1)
+
+[node name="Checkpoint" parent="Obby" instance=ExtResource("checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -38)
+
+[node name="LavaBridge" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -50)
+size = Vector3(8, 1, 14)
+color = Color(0.3569, 0.3922, 0.4471, 1)
+
+[node name="Lava" parent="Obby" instance=ExtResource("lava")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, -47)
+size = Vector3(8, 0.4, 1.5)
+
+[node name="Lava2" parent="Obby" instance=ExtResource("lava")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, -53)
+size = Vector3(8, 0.4, 1.5)
+
+[node name="MovingSide" parent="Obby" instance=ExtResource("moving_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -61.5)
+size = Vector3(4, 1, 4)
+color = Color(0.302, 0.5882, 1, 1)
+travel = Vector3(8, 0, 0)
+period = 7.0
+
+[node name="Rest2" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -68)
+size = Vector3(4, 1, 4)
+color = Color(0.9451, 0.9529, 0.9608, 1)
+
+[node name="Checkpoint2" parent="Obby" instance=ExtResource("checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -68)
+
+[node name="MovingUp" parent="Obby" instance=ExtResource("moving_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -74)
+size = Vector3(4, 1, 4)
+color = Color(0.6078, 0.3647, 0.898, 1)
+travel = Vector3(0, 5, 0)
+period = 6.0
+
+[node name="Goal" parent="Obby" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -85)
+size = Vector3(12, 1, 12)
+color = Color(1, 0.851, 0.2392, 1)
+
+[node name="GoalPoint" parent="Obby" instance=ExtResource("checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -83)
+message = "도착! 축하해요!"
+
+[node name="HomePortal" parent="Obby" instance=ExtResource("portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -89)
+
+[node name="PortalSign" type="Label3D" parent="Obby"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -89)
+billboard = 1
+pixel_size = 0.012
+text = "처음으로 돌아가기"
+font_size = 48
+outline_size = 16
+
+[node name="Village" type="Node3D" parent="."]
+
+[node name="HouseFloor" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -6)
+size = Vector3(10, 0.2, 10)
+color = Color(0.7882, 0.6353, 0.4784, 1)
+studs = false
+
+[node name="WallBack" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 2.2, -10.75)
+size = Vector3(10, 4, 0.5)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="WallLeft" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.75, 2.2, -6)
+size = Vector3(0.5, 4, 9)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="WallRight" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.25, 2.2, -6)
+size = Vector3(0.5, 4, 9)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="WallFrontL" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.25, 2.2, -1.25)
+size = Vector3(3.5, 4, 0.5)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="WallFrontR" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 2.2, -1.25)
+size = Vector3(3.5, 4, 0.5)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="WallFrontTop" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3.6, -1.25)
+size = Vector3(3, 1.2, 0.5)
+color = Color(1, 0.9451, 0.8392, 1)
+studs = false
+
+[node name="Roof" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 4.5, -6)
+size = Vector3(12, 0.6, 12)
+color = Color(0.8196, 0.2863, 0.3569, 1)
+
+[node name="RoofTop" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 5.3, -6)
+size = Vector3(8, 1, 8)
+color = Color(0.8196, 0.2863, 0.3569, 1)
+
+[node name="Crate" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.75, -4)
+size = Vector3(2, 1.5, 2)
+color = Color(0.7255, 0.502, 0.2902, 1)
+studs = false
+
+[node name="CrateTall" parent="Village" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.6, -7)
+size = Vector3(2.5, 3.2, 2.5)
+color = Color(0.6275, 0.4157, 0.2196, 1)
+studs = false
+
+[node name="Guide" parent="Village" instance=ExtResource("block_character")]
+transform = Transform3D(-0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, -0.86603, -5, 0, -3)
+skin_color = Color(0.9451, 0.7608, 0.4902, 1)
+shirt_color = Color(0.2392, 0.8627, 0.5176, 1)
+pants_color = Color(0.2941, 0.2471, 0.4471, 1)
+hair_color = Color(0.1333, 0.1333, 0.1333, 1)
+waving = true
+
+[node name="GuideName" type="Label3D" parent="Village"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.6, -3)
+billboard = 1
+pixel_size = 0.007
+text = "안내원"
+font_size = 48
+outline_size = 16
+
+[node name="Tower" type="Node3D" parent="."]
+
+[node name="TowerBase" parent="Tower" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3, -6)
+size = Vector3(8, 6, 8)
+color = Color(0.5569, 0.7922, 0.902, 1)
+
+[node name="TowerTop" parent="Tower" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 8, -6)
+size = Vector3(5, 4, 5)
+color = Color(0.1294, 0.6196, 0.7373, 1)
+
+[node name="Ramp" parent="Tower" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 0.92702, -0.375, 0, 0.375, 0.92702, 24, 2.76824, 5.32245)
+size = Vector3(4, 0.5, 16)
+color = Color(1, 0.7176, 0.01176, 1)
+studs = false
+
+[node name="JumpPad" parent="Tower" instance=ExtResource("jump_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -6)
+launch_speed = 27.0
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree1" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree1" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, 14)
+size = Vector3(1, 3, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree1" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, 14)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree1" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 5.75, 14)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree2" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree2" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2, 22)
+size = Vector3(1, 4, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree2" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, 22)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree2" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 6.75, 22)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree3" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree3" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.75, 10)
+size = Vector3(1, 3.5, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree3" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 4.5, 10)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree3" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 6.25, 10)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree4" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree4" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 2, -20)
+size = Vector3(1, 4, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree4" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 5, -20)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree4" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 6.75, -20)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree5" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree5" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.5, -24)
+size = Vector3(1, 3, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree5" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -24)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree5" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5.75, -24)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree6" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree6" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.75, 16)
+size = Vector3(1, 3.5, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree6" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4.5, 16)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree6" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6.25, 16)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree7" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree7" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 24)
+size = Vector3(1, 4, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree7" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 5, 24)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree7" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 6.75, 24)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree8" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree8" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.5, 4)
+size = Vector3(1, 3, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree8" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 4, 4)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree8" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 5.75, 4)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree9" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree9" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2, -24)
+size = Vector3(1, 4, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree9" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 5, -24)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree9" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 6.75, -24)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree10" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree10" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.5, -26)
+size = Vector3(1, 3, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree10" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4, -26)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree10" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5.75, -26)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree11" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree11" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.75, 30)
+size = Vector3(1, 3.5, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree11" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.5, 30)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree11" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6.25, 30)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Tree12" type="Node3D" parent="Trees"]
+
+[node name="Trunk" parent="Trees/Tree12" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.5, 36)
+size = Vector3(1, 3, 1)
+color = Color(0.5412, 0.3529, 0.2078, 1)
+studs = false
+
+[node name="Leaves" parent="Trees/Tree12" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 4, 36)
+size = Vector3(4, 2, 4)
+color = Color(0.1843, 0.6196, 0.2667, 1)
+
+[node name="LeavesTop" parent="Trees/Tree12" instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 5.75, 36)
+size = Vector3(2.4, 1.5, 2.4)
+color = Color(0.251, 0.7529, 0.3412, 1)
+
+[node name="Coins" type="Node3D" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.77583, 1, 11.356)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23597, 1, 14.998)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53986, 1, 11.6421)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.77583, 1, 4.64402)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23597, 1, 1.00195)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.53986, 1, 4.35793)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -14)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3, -19.5)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -25)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5, -30.5)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5.5, -50)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5.5, -50)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.5, -85)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 10.5, -85)
+
+[node name="Coin15" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.2, -6)
+
+[node name="Coin16" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 6.8, -6)
+
+[node name="Coin17" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 11, -6)
+
+[node name="Coin18" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4, 5.32245)
+
+[node name="Coin19" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4.2, -7)
+
+[node name="Coin20" parent="Coins" instance=ExtResource("coin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -20)
+

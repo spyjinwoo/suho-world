@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="p"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="h"]
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.2, 0.5, 0.92, 1)
+sky_horizon_color = Color(0.72, 0.87, 0.98, 1)
+ground_bottom_color = Color(0.45, 0.68, 0.9, 1)
+ground_horizon_color = Color(0.72, 0.87, 0.98, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.92, 1, 1)
+ambient_light_energy = 0.5
+
+[node name="Main" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915, 0.43939, -0.36869, 0, 0.64279, 0.76604, 0.57358, -0.62751, 0.52654, 0, 30, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.6
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="World" parent="." instance=ExtResource("w")]
+
+[node name="Player" parent="." instance=ExtResource("p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+
+[node name="HUD" parent="." instance=ExtResource("h")]

@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/block_character.gd" id="s"]
+[ext_resource type="Texture2D" path="res://textures/face.svg" id="f"]
+
+[sub_resource type="BoxMesh" id="torso"]
+size = Vector3(0.72, 0.72, 0.36)
+
+[sub_resource type="BoxMesh" id="leg"]
+size = Vector3(0.35, 0.72, 0.35)
+
+[sub_resource type="BoxMesh" id="sleeve"]
+size = Vector3(0.35, 0.42, 0.35)
+
+[sub_resource type="BoxMesh" id="hand"]
+size = Vector3(0.33, 0.3, 0.33)
+
+[sub_resource type="BoxMesh" id="hairtop"]
+size = Vector3(0.54, 0.14, 0.54)
+
+[sub_resource type="BoxMesh" id="hairback"]
+size = Vector3(0.54, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="head"]
+size = Vector3(0.48, 0.46, 0.48)
+
+[sub_resource type="QuadMesh" id="face"]
+size = Vector2(0.44, 0.44)
+
+[sub_resource type="StandardMaterial3D" id="facemat"]
+transparency = 1
+albedo_texture = ExtResource("f")
+
+[node name="BlockCharacter" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("torso")
+
+[node name="Head" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("head")
+
+[node name="Face" type="MeshInstance3D" parent="Body/Head"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.22, -0.245)
+material_override = SubResource("facemat")
+mesh = SubResource("face")
+
+[node name="HairTop" type="MeshInstance3D" parent="Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("hairtop")
+
+[node name="HairBack" type="MeshInstance3D" parent="Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.22)
+mesh = SubResource("hairback")
+
+[node name="ArmL" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.64, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Body/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("sleeve")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49, 0)
+mesh = SubResource("hand")
+
+[node name="ArmR" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.64, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="Body/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("sleeve")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49, 0)
+mesh = SubResource("hand")
+
+[node name="LegL" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.72, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+mesh = SubResource("leg")
+
+[node name="LegR" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.72, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+mesh = SubResource("leg")
+

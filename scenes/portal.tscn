@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/portal.gd" id="s"]
+
+[sub_resource type="StandardMaterial3D" id="m"]
+albedo_color = Color(0.5451, 0.3608, 0.9647, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.5451, 0.3608, 0.9647, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.298, 0.2275, 0.549, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="b"]
+size = Vector3(2.4, 3.2, 0.15)
+
+[sub_resource type="BoxMesh" id="p"]
+size = Vector3(0.4, 3.6, 0.6)
+
+[sub_resource type="BoxMesh" id="t"]
+size = Vector3(3.2, 0.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(2.2, 3, 0.5)
+
+[node name="Portal" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("b")
+material_override = SubResource("m")
+
+[node name="PillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.8, 0)
+mesh = SubResource("p")
+material_override = SubResource("m2")
+
+[node name="PillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.8, 0)
+mesh = SubResource("p")
+material_override = SubResource("m2")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+mesh = SubResource("t")
+material_override = SubResource("m2")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("shape")

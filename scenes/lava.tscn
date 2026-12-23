@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lava.gd" id="s"]
+
+[sub_resource type="StandardMaterial3D" id="m"]
+albedo_color = Color(1, 0.2902, 0.1098, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.2902, 0.1098, 1)
+emission_energy_multiplier = 0.7
+
+[node name="Lava" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("m")
+
+[node name="Collision" type="CollisionShape3D" parent="."]

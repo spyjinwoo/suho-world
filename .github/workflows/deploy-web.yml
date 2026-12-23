@@ -67,6 +67,21 @@ jobs:
           test -s build/web/index.wasm
           test -s build/web/index.pck
 
+      - name: 브라우저에서 켜지는지 확인
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8060 --directory build/web > /dev/null 2>&1 &
+          server=$!
+          sleep 1
+          timeout 45 google-chrome --headless=new --no-sandbox --window-size=640,360 \
+            --use-angle=swiftshader --enable-unsafe-swiftshader \
+            --remote-debugging-port=9222 --enable-logging=stderr \
+            http://localhost:8060/index.html > browser.log 2>&1 || true
+          kill "$server"
+          grep "CONSOLE" browser.log | cut -c1-400 || true
+          grep -q "Godot Engine v" browser.log
+          if grep "CONSOLE" browser.log | grep -E "SCRIPT ERROR|USER ERROR|ERROR:|Uncaught"; then exit 1; fi
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/web

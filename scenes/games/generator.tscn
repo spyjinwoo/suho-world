@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/games/generator.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="block"]
+
+[sub_resource type="BoxMesh" id="lamp"]
+size = Vector3(0.6, 0.35, 0.6)
+
+[node name="Generator" type="Node3D" groups=["generators"]]
+script = ExtResource("s")
+
+[node name="Base" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+size = Vector3(2, 1.2, 1.4)
+color = Color(0.4196, 0.4667, 0.5216, 1)
+studs = false
+
+[node name="Engine" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.5, 0)
+size = Vector3(1.1, 0.6, 1)
+color = Color(0.7608, 0.3412, 0.102, 1)
+studs = false
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.38, 0)
+mesh = SubResource("lamp")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.4, 0)
+light_energy = 2.0
+omni_range = 9.0
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+pixel_size = 0.009
+billboard = 1
+no_depth_test = true
+text = "발전기"
+font_size = 52
+outline_size = 16

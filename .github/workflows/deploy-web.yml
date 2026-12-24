@@ -61,6 +61,10 @@ jobs:
           set -euo pipefail
           mkdir -p build/web
           ~/godot/godot --headless --import
+          for scene in scenes/home.tscn scenes/games/{jump_map,forest,egg_heist}.tscn; do
+            timeout 60 ~/godot/godot --headless --fixed-fps 60 --quit-after 600 "res://$scene" 2>&1 | tee scene.log
+            if grep -E "SCRIPT ERROR|Parse Error" scene.log; then exit 1; fi
+          done
           ~/godot/godot --headless --export-release Web build/web/index.html 2>&1 | tee export.log
           if grep -E "SCRIPT ERROR|Parse Error" export.log; then exit 1; fi
           test -s build/web/index.html

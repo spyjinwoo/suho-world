@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/games/egg_base.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="block"]
+
+[node name="EggBase" type="Node3D" groups=["egg_bases"]]
+script = ExtResource("s")
+
+[node name="Floor" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+size = Vector3(11, 0.08, 11)
+color = Color(0.302, 0.5882, 1, 1)
+
+[node name="WallBack" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 5.3)
+size = Vector3(11, 1.6, 0.4)
+color = Color(0.6196, 0.7725, 1, 1)
+studs = false
+
+[node name="WallLeft" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.8, 1.5)
+size = Vector3(0.4, 1.6, 7.2)
+color = Color(0.6196, 0.7725, 1, 1)
+studs = false
+
+[node name="WallRight" parent="." instance=ExtResource("block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.8, 1.5)
+size = Vector3(0.4, 1.6, 7.2)
+color = Color(0.6196, 0.7725, 1, 1)
+studs = false
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 5)
+pixel_size = 0.014
+billboard = 1
+text = "기지"
+font_size = 64
+outline_size = 20

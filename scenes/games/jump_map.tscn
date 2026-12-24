@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/games/jump_map.gd" id="s"]
 [ext_resource type="PackedScene" path="res://scenes/world.tscn" id="w"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="p"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="h"]
@@ -21,7 +21,7 @@ ambient_light_source = 2
 ambient_light_color = Color(0.86, 0.92, 1, 1)
 ambient_light_energy = 0.5
 
-[node name="Main" type="Node3D"]
+[node name="JumpMap" type="Node3D"]
 script = ExtResource("s")
 
 [node name="Environment" type="WorldEnvironment" parent="."]

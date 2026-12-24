@@ -8,18 +8,29 @@ signal shown
 const STICK_RADIUS := 95.0
 const KNOB_RADIUS := 42.0
 const JUMP_RADIUS := 78.0
+const ACTION_RADIUS := 62.0
 const RESPAWN_RADIUS := 36.0
 const RUN_THRESHOLD := 0.92
 const LOOK_SENSITIVITY := 0.006
 const PINCH_SENSITIVITY := 0.02
 const MOVE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_forward", &"move_back"]
 
-@export var camera_rig: CameraRig
+var camera_rig: CameraRig
+## 비어 있으면 행동 버튼을 숨긴다. 예: "수리", "때리기"
+var action_text := "":
+	set(value):
+		action_text = value
+		queue_redraw()
+var show_restart := true:
+	set(value):
+		show_restart = value
+		queue_redraw()
 
 var _stick_finger := -1
 var _stick_center := Vector2.ZERO
 var _stick_value := Vector2.ZERO
 var _jump_finger := -1
+var _action_finger := -1
 ## 시점을 돌리는 손가락 번호 -> 현재 위치
 var _look_fingers: Dictionary[int, Vector2] = {}
 
@@ -51,6 +62,13 @@ func _input(event: InputEvent) -> void:
 		queue_redraw()
 
 
+## 결과 창이 떴을 때처럼 조작을 완전히 끈다.
+func turn_off() -> void:
+	_release_all()
+	set_process_input(false)
+	hide()
+
+
 func _activate() -> void:
 	if visible:
 		return
@@ -59,7 +77,7 @@ func _activate() -> void:
 
 
 func _finger_down(finger: int, point: Vector2) -> void:
-	if point.distance_to(_respawn_center()) < RESPAWN_RADIUS * 1.3:
+	if show_restart and point.distance_to(_respawn_center()) < RESPAWN_RADIUS * 1.3:
 		Input.action_press("respawn")
 		# 한 번만 눌린 것으로 처리한다.
 		await get_tree().physics_frame
@@ -68,6 +86,9 @@ func _finger_down(finger: int, point: Vector2) -> void:
 	elif _jump_finger == -1 and point.distance_to(_jump_center()) < JUMP_RADIUS * 1.25:
 		_jump_finger = finger
 		Input.action_press("jump")
+	elif action_text != "" and _action_finger == -1 and point.distance_to(_action_center()) < ACTION_RADIUS * 1.2:
+		_action_finger = finger
+		Input.action_press("interact")
 	elif _stick_finger == -1 and point.x < size.x * 0.45 and point.y > size.y * 0.4:
 		_stick_finger = finger
 		_stick_center = point
@@ -83,6 +104,9 @@ func _finger_up(finger: int) -> void:
 	elif finger == _jump_finger:
 		_jump_finger = -1
 		Input.action_release("jump")
+	elif finger == _action_finger:
+		_action_finger = -1
+		Input.action_release("interact")
 	_look_fingers.erase(finger)
 
 
@@ -123,11 +147,16 @@ func _release_all() -> void:
 		return
 	_finger_up(_stick_finger)
 	_finger_up(_jump_finger)
+	_finger_up(_action_finger)
 	_look_fingers.clear()
 
 
 func _jump_center() -> Vector2:
 	return size - Vector2(150, 150)
+
+
+func _action_center() -> Vector2:
+	return size - Vector2(150, 320)
 
 
 func _respawn_center() -> Vector2:
@@ -140,7 +169,10 @@ func _draw() -> void:
 	draw_circle(center, STICK_RADIUS, Color(1, 1, 1, 0.5), false, 4.0, true)
 	draw_circle(center + _stick_value * STICK_RADIUS, KNOB_RADIUS, Color(1, 1, 1, 0.75))
 	_draw_button(_jump_center(), JUMP_RADIUS, "점프", 34, _jump_finger != -1)
-	_draw_button(_respawn_center(), RESPAWN_RADIUS, "다시", 20, false)
+	if action_text != "":
+		_draw_button(_action_center(), ACTION_RADIUS, action_text, 28, _action_finger != -1)
+	if show_restart:
+		_draw_button(_respawn_center(), RESPAWN_RADIUS, "다시", 20, false)
 
 
 func _draw_button(center: Vector2, radius: float, text: String, font_size: int, pressed: bool) -> void:

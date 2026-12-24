@@ -20,10 +20,21 @@ extends Node3D
 	set(value):
 		hair_color = value
 		_apply_colors()
+## 비워 두면 기본 웃는 얼굴을 쓴다.
+@export var face: Texture2D:
+	set(value):
+		face = value
+		_apply_face()
 ## 가만히 서 있을 때 손을 흔든다 (NPC용)
 @export var waving := false
 
+## 물건을 머리 위로 들고 있는 자세
+var carrying := false
+## 비틀거리는 자세
+var dizzy := false
+
 var _phase := 0.0
+var _attack_left := 0.0
 var _time := 0.0
 var _speed := 0.0
 var _airborne := false
@@ -39,6 +50,20 @@ var _rising := false
 
 func _ready() -> void:
 	_apply_colors()
+	_apply_face()
+
+
+## 팔을 휘두르는 동작을 한 번 한다.
+func play_attack() -> void:
+	_attack_left = 0.35
+
+
+## 바닥에 쓰러진다.
+func fall_down() -> void:
+	set_physics_process(false)
+	var tween := create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(self, "rotation:x", PI / 2.0, 0.4)
+	tween.tween_property(self, "position:y", 0.3, 0.4)
 
 
 ## 플레이어가 매 물리 프레임마다 현재 움직임을 알려 준다.
@@ -84,6 +109,18 @@ func _physics_process(delta: float) -> void:
 			arm_r = 0.0
 			arm_r_side = 2.6 + sin(_time * 7.0) * 0.3
 
+	if carrying:
+		arm_l = 2.9
+		arm_r = 2.9
+		arm_r_side = 0.0
+	if dizzy:
+		lean = 0.25 + sin(_time * 14.0) * 0.12
+		arm_l = 0.8 + sin(_time * 16.0) * 0.4
+		arm_r = 0.8 - sin(_time * 16.0) * 0.4
+	if _attack_left > 0.0:
+		_attack_left -= delta
+		arm_r = 2.8 if _attack_left > 0.2 else 0.5
+
 	var blend := 1.0 - exp(-18.0 * delta)
 	_arm_l.rotation.x = lerpf(_arm_l.rotation.x, arm_l, blend)
 	_arm_r.rotation.x = lerpf(_arm_r.rotation.x, arm_r, blend)
@@ -93,6 +130,15 @@ func _physics_process(delta: float) -> void:
 	_body.rotation.x = lerpf(_body.rotation.x, lean, blend)
 	_body.position.y = lerpf(_body.position.y, 0.72 + bob, blend)
 	_head.rotation.x = -_body.rotation.x
+
+
+func _apply_face() -> void:
+	if not is_node_ready() or face == null:
+		return
+	var material := ($Body/Head/Face as MeshInstance3D).material_override.duplicate() as StandardMaterial3D
+	material.albedo_texture = face
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	($Body/Head/Face as MeshInstance3D).material_override = material
 
 
 func _apply_colors() -> void:

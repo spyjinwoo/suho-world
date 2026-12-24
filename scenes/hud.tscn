@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="s"]
 [ext_resource type="Script" path="res://scripts/touch_controls.gd" id="t"]
+[ext_resource type="Shader" path="res://shaders/danger.gdshader" id="d"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 18.0
@@ -14,36 +15,178 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="panelhover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25, 0.3, 0.42, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="barback"]
+bg_color = Color(0.1, 0.12, 0.18, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="barhealth"]
+bg_color = Color(0.9, 0.27, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="barstamina"]
+bg_color = Color(0.25, 0.72, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="result"]
+content_margin_left = 44.0
+content_margin_top = 34.0
+content_margin_right = 44.0
+content_margin_bottom = 34.0
+bg_color = Color(0.1, 0.12, 0.17, 0.95)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="green"]
+bg_color = Color(0.1, 0.65, 0.36, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="ShaderMaterial" id="dangermat"]
+shader = ExtResource("d")
+shader_parameter/strength = 0.0
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("s")
 
-[node name="CoinPanel" type="PanelContainer" parent="."]
+[node name="Danger" type="ColorRect" parent="."]
+material = SubResource("dangermat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 60.0
 offset_bottom = 60.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Row" type="HBoxContainer" parent="TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="HomeButton" type="Button" parent="TopLeft/Row"]
+custom_minimum_size = Vector2(110, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("panel")
+theme_override_styles/hover = SubResource("panelhover")
+theme_override_styles/pressed = SubResource("panelhover")
+text = "나가기"
+
+[node name="StatusPanel" type="PanelContainer" parent="TopLeft/Row"]
+layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 
-[node name="CoinLabel" type="Label" parent="CoinPanel"]
+[node name="StatusLabel" type="Label" parent="TopLeft/Row/StatusPanel"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.12, 0.18, 1)
 theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 26
-text = "코인 0 / 0"
+text = ""
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeft"]
+visible = false
+custom_minimum_size = Vector2(280, 28)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("barback")
+theme_override_styles/fill = SubResource("barhealth")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="TopLeft/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 17
+text = "체력"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="TopLeft"]
+visible = false
+custom_minimum_size = Vector2(280, 28)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("barback")
+theme_override_styles/fill = SubResource("barstamina")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="TopLeft/StaminaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 17
+text = "스태미나"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoPanel" type="PanelContainer" parent="TopLeft"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="InfoLabel" type="Label" parent="TopLeft/InfoPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="MessageLabel" type="Label" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 110.0
-offset_bottom = 180.0
+offset_top = 190.0
+offset_bottom = 260.0
+autowrap_mode = 3
 grow_horizontal = 2
 mouse_filter = 2
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.12, 0.18, 1)
 theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 42
 text = "체크포인트!"
 
 [node name="HelpLabel" type="Label" parent="."]
@@ -71,3 +214,54 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("t")
+
+[node name="Result" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Result"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("result")
+
+[node name="Box" type="VBoxContainer" parent="Result/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Result/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Result/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Result/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AgainButton" type="Button" parent="Result/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(200, 72)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("green")
+theme_override_styles/hover = SubResource("green")
+theme_override_styles/pressed = SubResource("green")
+text = "다시 하기"
+
+[node name="LeaveButton" type="Button" parent="Result/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(200, 72)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("panelhover")
+theme_override_styles/hover = SubResource("panelhover")
+theme_override_styles/pressed = SubResource("panelhover")
+text = "시작 화면"

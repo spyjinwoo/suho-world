@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Actor
 ## 플레이어 조작: 이동, 달리기, 점프, 다시 태어나기.
 
 signal died
@@ -8,7 +8,6 @@ signal died
 @export var run_speed := 11.0
 ## 점프로 올라가는 높이(미터)
 @export var jump_height := 2.3
-@export var gravity := 30.0
 @export var ground_acceleration := 60.0
 @export var air_acceleration := 28.0
 @export var turn_speed := 14.0
@@ -16,10 +15,19 @@ signal died
 @export var step_height := 0.45
 ## 이 높이보다 아래로 떨어지면 다시 태어난다.
 @export var fall_limit := -25.0
+## 끄면 R 키(다시 버튼)를 쓸 수 없다.
+@export var can_restart := true
 
 const COYOTE_TIME := 0.1
 const JUMP_BUFFER_TIME := 0.12
 const RESPAWN_DELAY := 0.7
+
+## 게임 스크립트가 바꾸는 값
+var speed_scale := 1.0
+var can_run := true
+var frozen := false
+## 지금 달리는 중인지 (읽기 전용)
+var is_running := false
 
 var _spawn_position := Vector3.ZERO
 var _spawn_yaw := 0.0
@@ -27,7 +35,6 @@ var _coyote := 0.0
 var _jump_buffer := 0.0
 var _is_dead := false
 
-@onready var _character: BlockCharacter = $Character
 @onready var camera_rig: CameraRig = $CameraRig
 
 
@@ -39,16 +46,22 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _is_dead:
 		return
-	if global_position.y < fall_limit or Input.is_action_just_pressed("respawn"):
+	_tick_stun(delta)
+	if global_position.y < fall_limit or (can_restart and Input.is_action_just_pressed("respawn")):
 		die()
 		return
 
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var can_act := not frozen and not is_stunned()
+	var input := Vector2.ZERO
+	if can_act:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	# 카메라가 보는 방향을 기준으로 움직인다.
 	var direction := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, camera_rig.yaw)
-	var top_speed := run_speed if Input.is_action_pressed("run") else walk_speed
-	var target := direction * top_speed
+	is_running = can_run and Input.is_action_pressed("run") and direction.length() > 0.1
+	var target := direction * (run_speed if is_running else walk_speed) * speed_scale
 	var acceleration := ground_acceleration if is_on_floor() else air_acceleration
+	if is_stunned():
+		acceleration = 12.0
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(target, acceleration * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
@@ -61,7 +74,7 @@ func _physics_process(delta: float) -> void:
 
 	# 발판 끝을 살짝 지나서, 또는 착지 직전에 눌러도 점프가 되게 한다.
 	# 누르고 있으면 계속 점프한다.
-	_jump_buffer = JUMP_BUFFER_TIME if Input.is_action_pressed("jump") else _jump_buffer - delta
+	_jump_buffer = JUMP_BUFFER_TIME if can_act and Input.is_action_pressed("jump") else _jump_buffer - delta
 	if _jump_buffer > 0.0 and _coyote > 0.0:
 		velocity.y = sqrt(2.0 * gravity * jump_height)
 		_jump_buffer = 0.0
@@ -70,12 +83,10 @@ func _physics_process(delta: float) -> void:
 	_step_up(direction, delta)
 	move_and_slide()
 
-	if direction.length_squared() > 0.01:
-		var target_yaw := atan2(-direction.x, -direction.z)
-		_character.rotation.y = lerp_angle(_character.rotation.y, target_yaw, 1.0 - exp(-turn_speed * delta))
+	_face(direction, turn_speed, delta)
 
 	# 움직이는 발판의 속도는 빼고, 캐릭터가 스스로 걷는 속도만 애니메이션에 쓴다.
-	_character.set_motion(horizontal.length(), not is_on_floor(), velocity.y)
+	character.set_motion(horizontal.length(), not is_on_floor(), velocity.y)
 
 
 ## 낮은 턱이 앞을 막으면 그 위로 올려 준다.
@@ -117,11 +128,11 @@ func die() -> void:
 		return
 	_is_dead = true
 	velocity = Vector3.ZERO
-	_character.hide()
+	character.hide()
 	died.emit()
 	await get_tree().create_timer(RESPAWN_DELAY).timeout
 	teleport(_spawn_position, _spawn_yaw)
-	_character.show()
+	character.show()
 	_is_dead = false
 
 
@@ -130,6 +141,6 @@ func teleport(new_position: Vector3, yaw: float) -> void:
 	velocity = Vector3.ZERO
 	_coyote = 0.0
 	_jump_buffer = 0.0
-	_character.rotation.y = yaw
+	character.rotation.y = yaw
 	reset_physics_interpolation()
 	camera_rig.snap(yaw)

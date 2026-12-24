@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/home.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/game_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/block_character.tscn" id="char"]
+[ext_resource type="Texture2D" path="res://textures/thumbnails/jump_map.jpg" id="jump_map"]
+[ext_resource type="Texture2D" path="res://textures/thumbnails/forest.jpg" id="forest"]
+[ext_resource type="Texture2D" path="res://textures/thumbnails/egg_heist.jpg" id="egg_heist"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.149, 0.1647, 0.2, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.29, 0.62, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[node name="Home" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("s")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07843, 0.0902, 0.1137, 1)
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 26
+
+[node name="Page" type="VBoxContainer" parent="Scroll/Margin"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 20
+
+[node name="Intro" type="HBoxContainer" parent="Scroll/Margin/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 24
+
+[node name="Portrait" type="SubViewportContainer" parent="Scroll/Margin/Page/Intro"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="View" type="SubViewport" parent="Scroll/Margin/Page/Intro/Portrait"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(150, 150)
+render_target_update_mode = 4
+
+[node name="Environment" type="WorldEnvironment" parent="Scroll/Margin/Page/Intro/Portrait/View"]
+environment = SubResource("env")
+
+[node name="Camera" type="Camera3D" parent="Scroll/Margin/Page/Intro/Portrait/View"]
+transform = Transform3D(1, 0, 0, 0, 0.99863, 0.05234, 0, -0.05234, 0.99863, 0, 1.35, 3.3)
+fov = 42.0
+
+[node name="Light" type="DirectionalLight3D" parent="Scroll/Margin/Page/Intro/Portrait/View"]
+transform = Transform3D(0.86603, -0.32139, 0.38302, 0, 0.76604, 0.64279, -0.5, -0.55667, 0.66341, 0, 3, 0)
+light_energy = 0.6
+
+[node name="Avatar" parent="Scroll/Margin/Page/Intro/Portrait/View" instance=ExtResource("char")]
+unique_name_in_owner = true
+transform = Transform3D(-0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.93969, 0, 0, 0)
+waving = true
+
+[node name="Words" type="VBoxContainer" parent="Scroll/Margin/Page/Intro"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Scroll/Margin/Page/Intro/Words"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 46
+text = "수호 월드"
+
+[node name="Hello" type="Label" parent="Scroll/Margin/Page/Intro/Words"]
+layout_mode = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.7059, 0.7373, 0.7961, 1)
+theme_override_font_sizes/font_size = 22
+text = "안녕! 오늘은 어떤 게임을 할까요?"
+
+[node name="Heading" type="Label" parent="Scroll/Margin/Page"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "게임 고르기"
+
+[node name="Cards" type="GridContainer" parent="Scroll/Margin/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="JumpMap" parent="Scroll/Margin/Page/Cards" instance=ExtResource("card")]
+layout_mode = 2
+title = "점프맵"
+detail = "용암과 움직이는 발판을 넘어 도착!"
+thumbnail = ExtResource("jump_map")
+scene_path = "res://scenes/games/jump_map.tscn"
+
+[node name="Forest" parent="Scroll/Margin/Page/Cards" instance=ExtResource("card")]
+layout_mode = 2
+title = "버려진 숲"
+detail = "그림자를 피해 끝까지 살아남기"
+thumbnail = ExtResource("forest")
+scene_path = "res://scenes/games/forest.tscn"
+
+[node name="EggHeist" parent="Scroll/Margin/Page/Cards" instance=ExtResource("card")]
+layout_mode = 2
+title = "알 훔치기"
+detail = "친구들 기지에서 알을 훔쳐 1등 하기"
+thumbnail = ExtResource("egg_heist")
+scene_path = "res://scenes/games/egg_heist.tscn"
+

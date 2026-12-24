@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/games/forest.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/games/forest_world.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="p"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="h"]
+[ext_resource type="PackedScene" path="res://scenes/bot.tscn" id="bot"]
+[ext_resource type="Texture2D" path="res://textures/face_shadow.svg" id="face"]
+
+[sub_resource type="NavigationMesh" id="nav"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.09, 0.12, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.6, 0.85, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.09, 0.12, 0.2, 1)
+fog_density = 0.022
+fog_sky_affect = 0.0
+
+[node name="Forest" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915, -0.46985, 0.32899, 0, 0.57358, 0.81915, -0.57358, -0.67101, 0.46985, 0, 30, 0)
+light_color = Color(0.65, 0.75, 1, 1)
+light_energy = 0.45
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("nav")
+
+[node name="World" parent="Navigation" instance=ExtResource("w")]
+
+[node name="Player" parent="." instance=ExtResource("p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 27)
+display_name = "나"
+can_restart = false
+
+[node name="Survivors" type="Node3D" parent="."]
+
+[node name="Survivor1" parent="Survivors" instance=ExtResource("bot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, 29)
+display_name = "하늘"
+
+[node name="Character" parent="Survivors/Survivor1" index="1"]
+skin_color = Color(1, 0.8235, 0.6314, 1)
+shirt_color = Color(0.298, 0.7608, 1, 1)
+pants_color = Color(0.2314, 0.2471, 0.3333, 1)
+hair_color = Color(0.1333, 0.1333, 0.1333, 1)
+
+[node name="NameLabel" parent="Survivors/Survivor1" index="3"]
+text = "하늘"
+
+[node name="Survivor2" parent="Survivors" instance=ExtResource("bot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, 29)
+display_name = "바다"
+
+[node name="Character" parent="Survivors/Survivor2" index="1"]
+skin_color = Color(0.851, 0.6275, 0.4, 1)
+shirt_color = Color(1, 0.8314, 0.2314, 1)
+pants_color = Color(0.1686, 0.2902, 0.5451, 1)
+hair_color = Color(0.4196, 0.2471, 0.1137, 1)
+
+[node name="NameLabel" parent="Survivors/Survivor2" index="3"]
+text = "바다"
+
+[node name="Survivor3" parent="Survivors" instance=ExtResource("bot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 32.5)
+display_name = "구름"
+
+[node name="Character" parent="Survivors/Survivor3" index="1"]
+skin_color = Color(0.9451, 0.7608, 0.4902, 1)
+shirt_color = Color(0.9451, 0.9529, 0.9608, 1)
+pants_color = Color(0.4196, 0.4667, 0.5216, 1)
+hair_color = Color(0.6275, 0.3529, 0.1725, 1)
+
+[node name="NameLabel" parent="Survivors/Survivor3" index="3"]
+text = "구름"
+
+[node name="Killer" parent="." instance=ExtResource("bot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -32)
+display_name = "그림자"
+
+[node name="Character" parent="Killer" index="1"]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+skin_color = Color(0.1647, 0.1725, 0.2275, 1)
+shirt_color = Color(0.2275, 0.2, 0.3137, 1)
+pants_color = Color(0.1647, 0.1451, 0.251, 1)
+hair_color = Color(0.08627, 0.0902, 0.1216, 1)
+face = ExtResource("face")
+
+[node name="NameLabel" parent="Killer" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+modulate = Color(1, 0.35, 0.3, 1)
+text = "그림자"
+
+[node name="Glow" type="OmniLight3D" parent="Killer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(1, 0.2, 0.15, 1)
+light_energy = 3.0
+omni_range = 8.0
+
+[node name="HUD" parent="." instance=ExtResource("h")]
+
+[editable path="Survivors/Survivor1"]
+[editable path="Survivors/Survivor2"]
+[editable path="Survivors/Survivor3"]
+[editable path="Killer"]

@@ -25,6 +25,8 @@ func _ready() -> void:
 	add_excluded_object((_target as CollisionObject3D).get_rid())
 	spring_length = _distance
 	snap(_target.global_rotation.y)
+	App.portrait_changed.connect(_set_portrait)
+	_set_portrait(App.is_portrait)
 
 
 func snap(new_yaw: float) -> void:
@@ -66,7 +68,7 @@ func _process(delta: float) -> void:
 	spring_length = lerpf(spring_length, _distance, 1.0 - exp(-12.0 * delta))
 
 
-func set_portrait(portrait: bool) -> void:
+func _set_portrait(portrait: bool) -> void:
 	($Camera as Camera3D).fov = 85.0 if portrait else 65.0
 
 

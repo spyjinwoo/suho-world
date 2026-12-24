@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수호 월드</title>
+<meta name="claude:search" content="수호 월드: 브라우저에서 바로 하는 3D 블록 캐릭터 게임 모음. 시작 화면에서 점프맵, 버려진 숲, 알 훔치기 중 하나를 골라 블록 캐릭터로 뛰고 점프한다. 로블록스 같은 느낌의 어린이용 게임이고, 키보드와 터치로 조작한다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14171d; color: #fff; touch-action: none; }
+body { font: 700 18px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+canvas { display: block; outline: none; }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: #14171d; }
+#loading svg { width: 128px; height: auto; }
+h1 { margin: 0; font-size: 44px; line-height: 1.05; }
+progress { width: min(320px, 70vw); height: 14px; appearance: none; border: 0; border-radius: 7px; overflow: hidden; background: #323846; }
+progress::-webkit-progress-bar { background: #323846; }
+progress::-webkit-progress-value { background: #1aa65c; }
+progress::-moz-progress-bar { background: #1aa65c; }
+#note { margin: 0; color: #b4bccb; max-width: 32em; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="loading">
+	<svg viewBox="0 0 128 124" aria-hidden="true">
+		<rect x="46" y="4" width="36" height="34" fill="#ffd9a8"/><rect x="44" y="0" width="40" height="11" fill="#4a2f1d"/>
+		<circle cx="57" cy="21" r="3" fill="#1d1d1d"/><circle cx="71" cy="21" r="3" fill="#1d1d1d"/>
+		<path d="M56 28q8 7 16 0" fill="none" stroke="#1d1d1d" stroke-width="2.5" stroke-linecap="round"/>
+		<rect x="38" y="40" width="52" height="40" fill="#e8453c"/>
+		<rect x="14" y="40" width="22" height="25" fill="#e8453c"/><rect x="14" y="65" width="22" height="15" fill="#ffd9a8"/>
+		<rect x="92" y="40" width="22" height="25" fill="#e8453c"/><rect x="92" y="65" width="22" height="15" fill="#ffd9a8"/>
+		<rect x="38" y="82" width="25" height="42" fill="#2b4a8b"/><rect x="65" y="82" width="25" height="42" fill="#2b4a8b"/>
+	</svg>
+	<h1>수호 월드</h1>
+	<progress id="bar" max="1" value="0"></progress>
+	<p id="note" role="status">게임을 불러오는 중이에요</p>
+</div>
+<script src="index.js"></script>
+<script src="pack.js"></script>
+<script>
+{
+	const bar = document.getElementById('bar');
+	const note = document.getElementById('note');
+	const fail = (reason) => {
+		console.error(reason);
+		bar.hidden = true;
+		note.textContent = '게임을 열지 못했어요. 새로고침해 보세요. (' + (reason && reason.message || reason) + ')';
+	};
+	if (typeof Engine === 'undefined') {
+		fail('게임 파일을 읽지 못했어요');
+	} else {
+		const missing = Engine.getMissingFeatures({ threads: false });
+		if (missing.length) {
+			fail(missing.join(', '));
+		} else {
+			const engine = new Engine({
+				canvas: document.getElementById('canvas'),
+				canvasResizePolicy: 2,
+				focusCanvas: true,
+				fileSizes: { 'index.wasm': __WASM_SIZE__ },
+				args: ['--main-pack', 'game.pck'],
+				onProgress: (current, total) => {
+					if (total > 0) bar.value = current / total;
+					if (total > 0 && current >= total) note.textContent = '거의 다 됐어요';
+				},
+			});
+			Promise.all([buildPack(), engine.init('index')])
+				.then(([pack]) => engine.preloadFile(pack, 'game.pck'))
+				.then(() => engine.start())
+				.then(() => document.getElementById('loading').remove())
+				.catch(fail);
+		}
+	}
+}
+</script>
+</body>
+</html>

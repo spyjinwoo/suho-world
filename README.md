@@ -33,6 +33,11 @@
 `main` 브랜치에 올리면 `.github/workflows/deploy-web.yml`이 웹용으로 빌드해서 GitHub Pages에 올립니다.
 처음 한 번은 저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 바꿔야 합니다.
 
+### Claude 아티팩트
+
+Claude 안에서도 열 수 있게 같은 게임을 아티팩트로 올립니다. 아티팩트는 `.pck` 파일을 받지 않아서, `artifact/pack.js`가 페이지에서 장면, 스크립트, 그림을 묶습니다.
+배포가 끝나면 `web-build` 브랜치를 받은 뒤 `python3 artifact/build.py <web-build 폴더> <출력 폴더>`로 올릴 파일을 만듭니다.
+
 글꼴은 Pretendard(SIL OFL 1.1)이고, 라이선스는 `fonts/Pretendard-LICENSE.txt`에 있습니다.
 
 ## 바꾸고 싶을 때

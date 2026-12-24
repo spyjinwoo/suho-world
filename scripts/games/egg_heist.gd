@@ -27,11 +27,12 @@ var _hatch_left := 0.0
 var _eggs: Array[Egg] = []
 var _bases: Array[EggBase] = []
 var _actors: Array[Actor] = []
-var _held: Dictionary[Actor, Egg] = {}
-var _cooldown: Dictionary[Actor, float] = {}
+## 캐릭터(Actor)별 값. 키 타입을 적으면 스크립트를 읽는 순서에 따라 오류가 나서 적지 않는다.
+var _held: Dictionary = {}
+var _cooldown: Dictionary = {}
 var _goals: Dictionary[Bot, Egg] = {}
 ## 방금 떨어뜨린 알을 바로 다시 줍지 않게 한다.
-var _pickup_wait: Dictionary[Actor, float] = {}
+var _pickup_wait: Dictionary = {}
 
 @onready var _player: Player = $Player
 @onready var _hud: Hud = $HUD

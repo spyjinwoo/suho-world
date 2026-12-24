@@ -28,8 +28,9 @@ var _is_over := false
 var _is_ready := false
 var _stamina := 100.0
 
-## 살아 있는 생존자 -> 체력
-var _health: Dictionary[Actor, float] = {}
+## 살아 있는 생존자(Actor) -> 체력(float)
+## 키 타입을 적으면 스크립트를 읽는 순서에 따라 오류가 나서 적지 않는다.
+var _health: Dictionary = {}
 var _flee_points: Dictionary[Bot, Vector3] = {}
 var _repair_targets: Dictionary[Bot, Generator] = {}
 var _generators: Array[Generator] = []
